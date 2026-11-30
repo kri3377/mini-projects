@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flashcards</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../theme.css"></head><body><main class="card"><a class="back" href="../">‹ all utilities</a><h1>Flashcards</h1><p class="sub">TAP THE CARD TO FLIP</p><div class="out" id="cd" tabindex="0" role="button" style="cursor:pointer;min-height:120px;text-align:center"><div id="tx" style="display:block;font-size:17px;padding:14px 0"></div><div id="ct" style="justify-content:center;opacity:.6"></div></div>
+<div class="row" style="margin-top:12px"><button id="pv">Prev</button><button id="nx">Next</button><button id="sh">Shuffle</button><button id="dl">Delete</button></div>
+<label for="q">New card</label><input id="q" type="text" style="font-size:16px" placeholder="Question"><input id="an" aria-label="Answer" type="text" style="font-size:16px;margin-top:8px" placeholder="Answer"><button id="ad" style="width:100%;margin-top:10px">Add card</button><script>const $=i=>document.getElementById(i);
+let c=[{q:"Time complexity of binary search?",a:"O(log n)"},{q:"What does CPU stand for?",a:"Central Processing Unit"}],i=0,f=false;
+try{c=JSON.parse(localStorage.getItem("fc.v1"))||c}catch(e){}
+c=Array.isArray(c)?c.filter(x=>x&&typeof x.q=="string"&&typeof x.a=="string"):[];
+const sv=()=>{try{localStorage.setItem("fc.v1",JSON.stringify(c))}catch(e){}};
+function show(){if(!c.length){$("tx").textContent="No cards yet. Add one below.";$("ct").textContent="";return}i=(i+c.length)%c.length;$("tx").textContent=f?c[i].a:c[i].q;$("ct").textContent=(f?"Answer":"Question")+" · "+(i+1)+" / "+c.length}
+$("cd").onclick=()=>{f=!f;show()};$("cd").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();f=!f;show()}};
+$("nx").onclick=()=>{i++;f=false;show()};$("pv").onclick=()=>{i--;f=false;show()};
+$("sh").onclick=()=>{for(let k=c.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[c[k],c[j]]=[c[j],c[k]]}i=0;f=false;sv();show()};
+$("dl").onclick=()=>{c.splice(i,1);sv();f=false;show()};
+$("ad").onclick=()=>{const q=$("q").value.trim(),a=$("an").value.trim();if(!q||!a)return;c.push({q,a});$("q").value=$("an").value="";sv();i=c.length-1;f=false;show()};show();</script></main></body></html>

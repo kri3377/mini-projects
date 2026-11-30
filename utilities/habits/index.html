@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Habit tracker</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../theme.css"></head><body><main class="card"><a class="back" href="../">‹ all utilities</a><h1>Habit tracker</h1><p class="sub">HABIT STREAKS, SAVED IN BROWSER</p><div class="row"><input id="t" aria-label="New habit" type="text" maxlength="40" style="font-size:16px" placeholder="New habit"><button id="a" style="flex:0 0 70px">Add</button></div><div class="ls" id="ls"></div><script>const $=i=>document.getElementById(i);
+let d=[];try{d=JSON.parse(localStorage.getItem("habit.v1"))||[]}catch(e){}
+d=Array.isArray(d)?d.filter(h=>h&&typeof h.n=="string"&&Array.isArray(h.d)).map(h=>({n:h.n.slice(0,40),d:h.d.filter(s=>typeof s=="string")})):[];
+const sv=()=>{try{localStorage.setItem("habit.v1",JSON.stringify(d))}catch(e){}},iso=o=>{const x=new Date();x.setDate(x.getDate()-o);return x.toLocaleDateString("sv")};
+const st=h=>{let o=h.d.includes(iso(0))?0:1,n=0;while(h.d.includes(iso(o))){n++;o++}return n};
+function draw(){$("ls").replaceChildren(...d.map((h,i)=>{const e=document.createElement("div");e.className="it";
+const c=document.createElement("input");c.type="checkbox";c.checked=h.d.includes(iso(0));c.style.cssText="width:18px;height:18px;box-shadow:none";c.setAttribute("aria-label","Done today");
+c.onchange=()=>{h.d=h.d.filter(x=>x!=iso(0));if(c.checked)h.d.push(iso(0));sv();draw()};
+const s=document.createElement("span");s.textContent=h.n;const k=document.createElement("b");k.style.fontWeight=500;k.textContent="🔥 "+st(h);
+const r=document.createElement("button");r.textContent="×";r.setAttribute("aria-label","Delete");r.onclick=()=>{d.splice(i,1);sv();draw()};e.append(c,s,k,r);return e}))}
+function add(){const v=$("t").value.trim();if(!v)return;d.push({n:v,d:[]});$("t").value="";sv();draw()}
+$("a").onclick=add;$("t").onkeydown=e=>e.key=="Enter"&&add();draw();</script></main></body></html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Digital clock</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../theme.css"></head><body><main class="card"><a class="back" href="../">‹ all utilities</a><h1>Digital clock</h1><p class="sub">CHOOSE A THEME</p><div class="out" id="o" style="text-align:center;padding:22px 10px"><div class="big" id="t" style="display:block"></div><div id="d" style="justify-content:center"></div></div><div class="row" id="th" role="group" aria-label="Theme" style="margin-top:14px"></div><button id="f" style="width:100%;margin-top:10px"></button><script>const $=i=>document.getElementById(i);
+const T={Brass:["#d6cba8","#2a2018"],Rose:["#e6c5c5","#4a2326"],Night:["#16261d","#d3b277"],Mono:["#f0f0f0","#111"]};let h24=true,th="Brass";
+try{th=localStorage.getItem("clock.t")||th;h24=localStorage.getItem("clock.h")!="12"}catch(e){}
+Object.keys(T).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.style.fontSize="13px";b.onclick=()=>{th=k;try{localStorage.setItem("clock.t",k)}catch(e){}tick()};$("th").append(b)});
+$("f").onclick=()=>{h24=!h24;try{localStorage.setItem("clock.h",h24?"24":"12")}catch(e){}tick()};
+function tick(){const n=new Date(),p=v=>String(v).padStart(2,"0");let h=n.getHours();const ap=h<12?"AM":"PM";if(!h24)h=h%12||12;
+$("t").textContent=p(h)+":"+p(n.getMinutes())+":"+p(n.getSeconds())+(h24?"":" "+ap);$("t").style.fontSize=h24?"46px":"38px";$("d").textContent=n.toDateString();
+$("o").style.background=T[th][0];$("o").style.color=T[th][1];$("t").style.color=T[th][1];$("f").textContent=h24?"Switch to 12-hour":"Switch to 24-hour";
+[...$("th").children].forEach(b=>{b.classList.toggle("on",b.textContent==th);b.setAttribute("aria-pressed",b.classList.contains("on"))})}
+tick();setInterval(tick,1000);</script></main></body></html>

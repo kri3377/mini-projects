@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Snake</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../theme.css"></head><body><main class="card"><a class="back" href="../">‹ all utilities</a><h1>Snake</h1><p class="sub">ARROWS OR WASD</p><div class="out" style="margin:0 0 12px"><div>Score<b id="sc">0</b></div><div id="m" style="justify-content:center;min-height:18px"></div></div><canvas id="c" width="300" height="300" aria-label="Snake board"></canvas>
+<div class="row" style="margin-top:12px"><button data-d="l">◀</button><button data-d="u">▲</button><button data-d="d">▼</button><button data-d="r">▶</button></div><button id="rs" style="width:100%;margin-top:10px">Restart</button><script>const $=i=>document.getElementById(i);
+const cv=$("c"),x=cv.getContext("2d"),N=15,S=20,D={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]},rnd=()=>Math.floor(Math.random()*N);let s,dir,nd,f,sc,t;
+function place(){do f={x:rnd(),y:rnd()};while(s.some(p=>p.x==f.x&&p.y==f.y))}
+function init(){s=[{x:7,y:7}];dir=nd=D.r;sc=0;place();clearInterval(t);t=setInterval(step,130);$("sc").textContent=0;$("m").textContent="";draw()}
+function step(){dir=nd;const h={x:s[0].x+dir[0],y:s[0].y+dir[1]};
+if(h.x<0||h.y<0||h.x>=N||h.y>=N||s.some(p=>p.x==h.x&&p.y==h.y)){clearInterval(t);$("m").textContent="Game over";return}
+s.unshift(h);if(h.x==f.x&&h.y==f.y){sc++;$("sc").textContent=sc;place()}else s.pop();draw()}
+function draw(){x.fillStyle="#d6cba8";x.fillRect(0,0,300,300);x.fillStyle="#8a3338";x.fillRect(f.x*S+2,f.y*S+2,S-4,S-4);x.fillStyle="#2a2018";s.forEach(p=>x.fillRect(p.x*S+1,p.y*S+1,S-2,S-2))}
+function turn(k){const n=D[k];if(n[0]+dir[0]||n[1]+dir[1])nd=n}
+document.addEventListener("keydown",e=>{const k={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d",a:"l",d:"r",w:"u",s:"d"}[e.key];if(k){e.preventDefault();turn(k)}});
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>turn(b.dataset.d));$("rs").onclick=init;init();</script></main></body></html>

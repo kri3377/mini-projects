@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tic-tac-toe</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../theme.css"></head><body><main class="card"><a class="back" href="../">‹ all utilities</a><h1>Tic-tac-toe</h1><p class="sub">YOU ARE X</p><div class="out" style="margin:0 0 14px"><div id="s" style="justify-content:center;font-size:15px"></div></div><div class="g3" id="g"></div><button id="r" style="width:100%;margin-top:14px">Restart</button><script>const $=i=>document.getElementById(i);
+const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let b,over;
+const win=b=>{for(const[a,c,d]of W)if(b[a]&&b[a]==b[c]&&b[a]==b[d])return b[a];return b.includes("")?null:"T"};
+function mm(b,p){const w=win(b);if(w)return w=="O"?1:w=="X"?-1:0;let best=p=="O"?-2:2;for(let i=0;i<9;i++)if(!b[i]){b[i]=p;const s=mm(b,p=="O"?"X":"O");b[i]="";best=p=="O"?Math.max(best,s):Math.min(best,s)}return best}
+function cpu(){const e=[...b.keys()].filter(i=>!b[i]);if(Math.random()<.25)return e[Math.floor(Math.random()*e.length)];
+let bi=e[0],bs=-2;for(const i of e){b[i]="O";const s=mm(b,"X");b[i]="";if(s>bs){bs=s;bi=i}}return bi}
+function end(){const w=win(b);if(w){over=true;$("s").textContent=w=="T"?"Draw":w=="X"?"You win":"Computer wins"}else $("s").textContent="Your move"}
+function draw(){[...$("g").children].forEach((c,i)=>c.textContent=b[i])}
+function init(){b=Array(9).fill("");over=false;$("g").replaceChildren(...b.map((_,i)=>{const c=document.createElement("button");c.setAttribute("aria-label","Cell "+(i+1));c.onclick=()=>{if(over||b[i])return;b[i]="X";end();if(!over){b[cpu()]="O";end()}draw()};return c}));draw();end()}
+$("r").onclick=init;init();</script></main></body></html>

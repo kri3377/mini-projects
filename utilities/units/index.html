@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Unit converter</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../theme.css"></head><body><main class="card"><a class="back" href="../">‹ all utilities</a>
+<h1>Unit converter</h1><p class="sub">INCLUDING NEPALI UNITS</p>
+<label for="c">Type</label><select id="c"></select>
+<label for="v">Value</label><input id="v" type="number" inputmode="decimal" value="1">
+<div class="row"><div><label for="f">From</label><select id="f"></select></div><div><label for="g">To</label><select id="g"></select></div></div>
+<div class="out" aria-live="polite"><div id="o" style="justify-content:center"><b></b></div></div>
+<script>
+const U={
+Length:{m:1,km:1000,cm:.01,ft:.3048,in:.0254,mi:1609.344},
+Weight:{kg:1,g:.001,tola:.011664,lb:.45359237,oz:.028349523},
+"Land area":{"sq m":1,ropani:508.737,aana:31.796,paisa:7.949,dam:1.987,"sq ft":.092903,bigha:6772.63},
+Temperature:{"°C":0,"°F":0,K:0}};
+const $=i=>document.getElementById(i),fill=(s,k)=>{s.innerHTML=k.map(x=>`<option>${x}</option>`).join("")};
+fill($("c"),Object.keys(U));
+function units(){const k=Object.keys(U[$("c").value]);fill($("f"),k);fill($("g"),k);$("g").selectedIndex=Math.min(1,k.length-1);go()}
+function go(){const v=+$("v").value,c=$("c").value,a=$("f").value,b=$("g").value;let r;if($("v").value==="")r=NaN;else 
+if(c=="Temperature"){const C=a=="°C"?v:a=="°F"?(v-32)*5/9:v-273.15;r=b=="°C"?C:b=="°F"?C*9/5+32:C+273.15}
+else r=v*U[c][a]/U[c][b];
+$("o").firstChild.textContent=isFinite(r)?(+r.toPrecision(8)).toLocaleString(undefined,{maximumFractionDigits:6})+" "+b:"—"}
+$("c").onchange=units;$("f").onchange=$("g").onchange=$("v").oninput=go;units();
+</script></main></body></html>

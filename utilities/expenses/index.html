@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Expense tracker</title><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../theme.css">
+<style>.ls{display:grid;gap:6px;margin-top:14px;max-height:240px;overflow:auto}.it{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:linear-gradient(#f3e9cf,#d9ccaa);color:var(--ink);box-shadow:0 2px 0 #8f7f5c;font:13px "DM Mono",monospace}.it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it i{font-style:normal;opacity:.6}.it button{height:26px;width:26px;padding:0;font-size:14px;background:linear-gradient(#8a3338,#6e2a2e);box-shadow:0 2px 0 #3e1517}.em{text-align:center;color:var(--dim);font:13px "DM Mono",monospace;padding:14px}</style></head><body><main class="card"><a class="back" href="../">‹ all utilities</a>
+<h1>Expense tracker</h1><p class="sub">SAVED IN THIS BROWSER</p>
+<div class="out" style="margin:0 0 4px"><div>Total spent<b id="tt"></b></div><div id="by" style="display:block;font-size:12px;opacity:.8"></div></div>
+<div class="row"><div><label for="a">Amount (Rs)</label><input id="a" type="number" inputmode="decimal" min="0" placeholder="0"></div><div><label for="c">Category</label><select id="c" style="font-size:16px"><option>Food</option><option>Travel</option><option>Study</option><option>Fun</option><option>Other</option></select></div></div>
+<label for="n">Note</label><input id="n" type="text" maxlength="40" style="font-size:16px" placeholder="optional">
+<div class="row" style="margin-top:14px"><button id="add">Add expense</button><button id="clr">Clear all</button></div>
+<div class="ls" id="ls"></div>
+<script>
+const $=i=>document.getElementById(i),K="expenses.v1";let d=[];
+try{d=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+d=Array.isArray(d)?d.filter(x=>x&&Number.isFinite(x.a)&&x.a>0&&typeof x.c=="string").map(x=>({a:x.a,c:x.c.slice(0,20),n:typeof x.n=="string"?x.n.slice(0,40):""})):[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}},f=n=>"Rs "+n.toLocaleString(undefined,{maximumFractionDigits:2});
+function draw(){$("tt").textContent=f(d.reduce((s,x)=>s+x.a,0));
+const g={};d.forEach(x=>g[x.c]=(g[x.c]||0)+x.a);$("by").textContent=Object.entries(g).map(([k,v])=>k+" "+f(v)).join(" · ");
+$("ls").replaceChildren(...(d.length?d.map((x,i)=>{const e=document.createElement("div");e.className="it";
+const s=document.createElement("span");s.textContent=(x.n||x.c);const m=document.createElement("i");m.textContent=x.c;const b=document.createElement("b");b.textContent=f(x.a);b.style.fontWeight=500;
+const r=document.createElement("button");r.textContent="×";r.setAttribute("aria-label","Delete");r.onclick=()=>{d.splice(i,1);save();draw()};e.append(s,m,b,r);return e}):[Object.assign(document.createElement("div"),{className:"em",textContent:"No expenses yet. Add one above."})]))}
+$("add").onclick=()=>{const a=+$("a").value;if(!(a>0&&a<=1e9)){$("a").focus();return}
+d.unshift({a,c:$("c").value,n:$("n").value.trim()});save();$("a").value=$("n").value="";draw();$("a").focus()};
+$("clr").onclick=()=>{if(d.length&&confirm("Delete all expenses?")){d=[];save();draw()}};
+draw();
+</script></main></body></html>
