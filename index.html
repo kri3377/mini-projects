@@ -1,9 +1,41 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Calc 991</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mini Projects</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<main class="calc"><h1><span class="br"><span class="nm">Calc<em>991</em></span><small>NATURAL SCIENTIFIC</small></span><button id="snd" class="tg" role="switch" aria-checked="false" aria-label="Typing sound" title="Typing sound">♪<i></i></button></h1>
-<section class="lcd"><div class="st" id="st"></div><div class="ex" id="ex"></div><div class="rs" id="rs"></div></section>
-<div id="pad"></div><div class="ov" id="ov"></div><div class="hp" id="hp"></div></main>
-<script src="script.js"></script></body></html>
+<link rel="stylesheet" href="utilities/theme.css">
+<style>
+body{display:block;padding:28px 0 40px}
+.hub{width:min(960px,94vw);margin:0 auto}
+header{text-align:center;margin-bottom:22px}
+header h1{font-size:clamp(38px,8vw,60px);margin:0 0 6px}
+header .sub{margin:0 0 18px}
+#q{max-width:420px;margin:0 auto;display:block;text-align:center;font-size:16px}
+.cat{margin-top:26px}
+.cat h2{font:italic 600 24px/1 "EB Garamond",serif;color:var(--brass);margin:0 4px 12px;display:flex;align-items:center;gap:10px}
+.cat h2 i{font:normal 16px "DM Mono",monospace;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.grid a{display:block;padding:14px 16px;border-radius:14px;background:linear-gradient(#f3e9cf,#d9ccaa);color:var(--ink);text-decoration:none;box-shadow:0 3px 0 #8f7f5c;transition:transform .12s}
+.grid a:hover{transform:translateY(-2px)}.grid a:active{transform:translateY(2px);box-shadow:none}
+.grid b{display:block;font-size:19px;line-height:1.15}
+.grid span{display:block;margin-top:4px;font:12px "DM Mono",monospace;color:#5c4d34}
+.none{display:none;text-align:center;color:var(--dim);font:14px "DM Mono",monospace;margin-top:30px}
+footer{text-align:center;margin-top:34px;font:11px "DM Mono",monospace;color:var(--dim);letter-spacing:.08em}
+.hide{display:none!important}
+</style></head><body>
+<main class="hub">
+<header><h1>Mini Projects</h1><p class="sub">26 SMALL TOOLS · PLAIN HTML, CSS, JS</p>
+<input id="q" type="search" placeholder="search tools…" aria-label="Search tools" autocomplete="off"></header>
+<section class="cat"><h2><i>◈</i>Calculate &amp; convert</h2><div class="grid"><a href="calculator/" data-k="calc 991 scientific calculator"><b>Calc 991</b><span>scientific calculator</span></a><a href="utilities/tip/" data-k="tip splitter split a bill by person"><b>Tip splitter</b><span>split a bill by person</span></a><a href="utilities/units/" data-k="unit converter incl. ropani, aana, tola"><b>Unit converter</b><span>incl. ropani, aana, tola</span></a><a href="utilities/bmi/" data-k="bmi + age health numbers, exact age"><b>BMI + age</b><span>health numbers, exact age</span></a><a href="utilities/color/" data-k="color picker hex, rgb, hsl"><b>Color picker</b><span>hex, rgb, hsl</span></a></div></section>
+<section class="cat"><h2><i>✦</i>Focus &amp; productivity</h2><div class="grid"><a href="utilities/pomodoro/" data-k="pomodoro focus and break timer"><b>Pomodoro</b><span>focus and break timer</span></a><a href="utilities/todo/" data-k="to-do list saved in this browser"><b>To-do list</b><span>saved in this browser</span></a><a href="utilities/habits/" data-k="habit tracker daily streaks"><b>Habit tracker</b><span>daily streaks</span></a><a href="utilities/expenses/" data-k="expense tracker spending by category"><b>Expense tracker</b><span>spending by category</span></a><a href="utilities/countdown/" data-k="countdown days until it matters"><b>Countdown</b><span>days until it matters</span></a></div></section>
+<section class="cat"><h2><i>✎</i>Study &amp; write</h2><div class="grid"><a href="utilities/flashcards/" data-k="flashcards tap the card to flip"><b>Flashcards</b><span>tap the card to flip</span></a><a href="utilities/quiz/" data-k="quiz test yourself"><b>Quiz</b><span>test yourself</span></a><a href="utilities/counter/" data-k="word counter live counts"><b>Word counter</b><span>live counts</span></a><a href="utilities/markdown/" data-k="markdown previewer live preview"><b>Markdown previewer</b><span>live preview</span></a><a href="utilities/typing/" data-k="typing test how fast are you"><b>Typing test</b><span>how fast are you</span></a></div></section>
+<section class="cat"><h2><i>♞</i>Games</h2><div class="grid"><a href="utilities/snake/" data-k="snake arrows or wasd"><b>Snake</b><span>arrows or wasd</span></a><a href="utilities/tictactoe/" data-k="tic-tac-toe you are x"><b>Tic-tac-toe</b><span>you are x</span></a><a href="utilities/memory/" data-k="memory match find all the pairs"><b>Memory match</b><span>find all the pairs</span></a><a href="utilities/rps/" data-k="rock, paper, scissors you vs the calculator"><b>Rock, paper, scissors</b><span>you vs the calculator</span></a><a href="utilities/dice/" data-k="dice and coin leave it to chance"><b>Dice and coin</b><span>leave it to chance</span></a></div></section>
+<section class="cat"><h2><i>☼</i>Everyday &amp; fun</h2><div class="grid"><a href="utilities/weather/" data-k="weather any city, open-meteo"><b>Weather</b><span>any city, open-meteo</span></a><a href="utilities/clock/" data-k="digital clock choose a theme"><b>Digital clock</b><span>choose a theme</span></a><a href="utilities/password/" data-k="password generator random, copy in one tap"><b>Password generator</b><span>random, copy in one tap</span></a><a href="utilities/quote/" data-k="quote of the day a new line each day"><b>Quote of the day</b><span>a new line each day</span></a><a href="utilities/playlist/" data-k="mood playlist pick a mood, get songs"><b>Mood playlist</b><span>pick a mood, get songs</span></a><a href="utilities/pixel/" data-k="pixel art 16 × 16 grid, png export"><b>Pixel art</b><span>16 × 16 grid, PNG export</span></a></div></section>
+<p class="none" id="none">no tools match that.</p>
+<footer>GREEN · BRASS · PARCHMENT</footer>
+</main>
+<script>
+const q=document.getElementById('q'),cats=[...document.querySelectorAll('.cat')],none=document.getElementById('none');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let any=false;
+cats.forEach(c=>{let s=0;c.querySelectorAll('a').forEach(a=>{const m=!v||a.dataset.k.includes(v);a.classList.toggle('hide',!m);if(m)s++});c.classList.toggle('hide',!s);if(s)any=true});
+none.style.display=any?'none':'block'});
+</script></body></html>

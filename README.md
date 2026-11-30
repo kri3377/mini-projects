@@ -8,7 +8,7 @@ A collection of small browser tools built with plain HTML, CSS and JavaScript, a
 
 | Tool | What it does | Concepts used |
 |---|---|---|
-| Calc 991 (`/`) | Scientific calculator with history, memory, constants, trig | Expression parser, state handling |
+| Calc 991 (`/calculator/`) | Scientific calculator with history, memory, constants, trig | Expression parser, state handling |
 | Tip splitter | Split a bill by person with a tip percentage | Input validation |
 | Unit converter | Length, weight, temperature, Nepali land units and tola | Lookup tables |
 | Pomodoro | 25/5/15 minute timer | Timers, state |
@@ -37,7 +37,7 @@ A collection of small browser tools built with plain HTML, CSS and JavaScript, a
 
 ## Run locally
 
-Open `index.html` for the calculator or `utilities/index.html` for the hub. Keep the folder structure intact: every page loads `utilities/theme.css`.
+Open `index.html` for the main page. The calculator lives in `calculator/`. Keep the folder structure intact: every page loads `utilities/theme.css`.
 
 ## Structure
 
